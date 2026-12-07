@@ -1,0 +1,357 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090914">
+<title>Memory Match - PlayNova</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #090914;
+  color: white;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+header {
+  text-align: center;
+  padding: 20px 0;
+}
+
+header a {
+  color: #a78bfa;
+  text-decoration: none;
+  font-size: 25px;
+  font-weight: bold;
+}
+
+h1 {
+  margin-top: 30px;
+  font-size: clamp(28px, 5vw, 40px);
+  color: #a78bfa;
+  text-align: center;
+}
+
+.subtitle {
+  text-align: center;
+  color: #aaa;
+  margin: 12px 0 30px;
+}
+
+.stats {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 25px;
+}
+
+.stat {
+  background: #19182d;
+  border: 1px solid #373050;
+  padding: 14px 22px;
+  border-radius: 12px;
+  text-align: center;
+  min-width: 95px;
+}
+
+.stat span {
+  display: block;
+  color: #a78bfa;
+  font-size: 22px;
+  font-weight: bold;
+  margin-top: 5px;
+}
+
+.game-board {
+  max-width: 480px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.card {
+  aspect-ratio: 1;
+  border: 1px solid #55427d;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #34205d, #17152b);
+  color: white;
+  font-size: clamp(25px, 7vw, 42px);
+  cursor: pointer;
+  transition: transform 0.2s, background 0.2s;
+  user-select: none;
+}
+
+.card:hover {
+  transform: scale(1.04);
+}
+
+.card.flipped,
+.card.matched {
+  background: #292044;
+  border-color: #a78bfa;
+}
+
+.card.matched {
+  background: #153b35;
+  border-color: #34d399;
+  cursor: default;
+}
+
+.card:disabled {
+  cursor: default;
+}
+
+.controls {
+  text-align: center;
+  margin: 30px 0;
+}
+
+button.restart {
+  background: #8155dc;
+  color: white;
+  border: none;
+  padding: 14px 30px;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button.restart:hover {
+  background: #a78bfa;
+  color: #090914;
+}
+
+.message {
+  text-align: center;
+  color: #34d399;
+  font-size: 20px;
+  font-weight: bold;
+  min-height: 30px;
+  margin-top: 15px;
+}
+
+.back {
+  display: block;
+  text-align: center;
+  color: #aaa;
+  text-decoration: none;
+  margin: 25px;
+}
+
+.back:hover {
+  color: #a78bfa;
+}
+
+@media(max-width: 380px) {
+  .game-board {
+    gap: 7px;
+  }
+  .card {
+    border-radius: 9px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a href="index.html">✦ PlayNova</a>
+</header>
+
+<h1>🧠 Memory Match</h1>
+<p class="subtitle">
+  Find all matching pairs and test your memory!
+</p>
+
+<div class="stats">
+  <div class="stat">
+    Moves
+    <span id="moves">0</span>
+  </div>
+
+  <div class="stat">
+    Matches
+    <span id="matches">0/8</span>
+  </div>
+
+  <div class="stat">
+    Time
+    <span id="time">0:00</span>
+  </div>
+</div>
+
+<div class="game-board" id="board"></div>
+
+<div class="controls">
+  <button class="restart" onclick="startGame()">
+    🔄 Restart Game
+  </button>
+
+  <div class="message" id="message"></div>
+</div>
+
+<a href="index.html" class="back">
+  ← Back to PlayNova
+</a>
+
+<script>
+const symbols = [
+  "🍎", "🍌", "🍇", "🍓",
+  "🍉", "🍍", "🥝", "🍒"
+];
+
+let cards = [];
+let firstCard = null;
+let secondCard = null;
+let locked = false;
+let moves = 0;
+let matches = 0;
+let seconds = 0;
+let timer = null;
+let started = false;
+
+function shuffle(array) {
+  return array.sort(() => Math.random() - 0.5);
+}
+
+function startGame() {
+  clearInterval(timer);
+
+  cards = shuffle([...symbols, ...symbols]);
+  firstCard = null;
+  secondCard = null;
+  locked = false;
+  moves = 0;
+  matches = 0;
+  seconds = 0;
+  started = false;
+
+  document.getElementById("moves").textContent = 0;
+  document.getElementById("matches").textContent = "0/8";
+  document.getElementById("time").textContent = "0:00";
+  document.getElementById("message").textContent = "";
+
+  const board = document.getElementById("board");
+  board.innerHTML = "";
+
+  cards.forEach((symbol, index) => {
+    const card = document.createElement("button");
+
+    card.className = "card";
+    card.textContent = "❔";
+    card.dataset.symbol = symbol;
+    card.dataset.index = index;
+    card.setAttribute("aria-label", "Hidden card");
+
+    card.addEventListener("click", () => flipCard(card));
+
+    board.appendChild(card);
+  });
+}
+
+function startTimer() {
+  if (started) return;
+
+  started = true;
+
+  timer = setInterval(() => {
+    seconds++;
+
+    const min = Math.floor(seconds / 60);
+    const sec = seconds % 60;
+
+    document.getElementById("time").textContent =
+      min + ":" + String(sec).padStart(2, "0");
+  }, 1000);
+}
+
+function flipCard(card) {
+  if (
+    locked ||
+    card.classList.contains("flipped") ||
+    card.classList.contains("matched")
+  ) return;
+
+  startTimer();
+
+  card.textContent = card.dataset.symbol;
+  card.classList.add("flipped");
+  card.setAttribute("aria-label", card.dataset.symbol);
+
+  if (!firstCard) {
+    firstCard = card;
+    return;
+  }
+
+  secondCard = card;
+  moves++;
+
+  document.getElementById("moves").textContent = moves;
+
+  if (
+    firstCard.dataset.symbol ===
+    secondCard.dataset.symbol
+  ) {
+    firstCard.classList.add("matched");
+    secondCard.classList.add("matched");
+
+    firstCard.disabled = true;
+    secondCard.disabled = true;
+
+    matches++;
+
+    document.getElementById("matches").textContent =
+      matches + "/8";
+
+    resetTurn();
+
+    if (matches === 8) {
+      clearInterval(timer);
+
+      document.getElementById("message").textContent =
+        "🏆 Congratulations! You Won!";
+
+    }
+
+  } else {
+    locked = true;
+
+    setTimeout(() => {
+      firstCard.textContent = "❔";
+      secondCard.textContent = "❔";
+
+      firstCard.classList.remove("flipped");
+      secondCard.classList.remove("flipped");
+
+      firstCard.setAttribute("aria-label", "Hidden card");
+      secondCard.setAttribute("aria-label", "Hidden card");
+
+      resetTurn();
+    }, 850);
+  }
+}
+
+function resetTurn() {
+  firstCard = null;
+  secondCard = null;
+  locked = false;
+}
+
+startGame();
+</script>
+
+</body>
+</html>
