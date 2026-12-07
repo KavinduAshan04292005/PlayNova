@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rock Paper Scissors | PlayNova</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090914;color:white;
+ font-family:Arial,sans-serif;text-align:center;padding:25px;
+}
+h1{color:#a78bfa}
+.card{
+ max-width:500px;margin:30px auto;padding:25px;
+ background:#151526;border:1px solid #6d28d9;
+ border-radius:18px;
+}
+button{
+ font-size:35px;padding:15px;margin:8px;
+ border:2px solid #8b5cf6;border-radius:14px;
+ background:#25213d;cursor:pointer;
+}
+button:hover{background:#6d28d9}
+#result{font-size:22px;color:#c4b5fd;margin:20px}
+#score{font-size:18px}
+a{color:#c4b5fd}
+</style>
+</head>
+<body>
+<h1>✊ Rock Paper Scissors ✌️</h1>
+<p>Choose your move!</p>
+
+<div class="card">
+ <div>
+  <button onclick="play('Rock')">✊</button>
+  <button onclick="play('Paper')">✋</button>
+  <button onclick="play('Scissors')">✌️</button>
+ </div>
+ <div id="result">Let's Play!</div>
+ <p id="score">You: 0 | Computer: 0</p>
+ <button onclick="resetGame()" style="font-size:16px">Reset Score</button>
+</div>
+
+<a href="index.html">← Back to PlayNova</a>
+
+<script>
+let you=0,computer=0;
+
+function play(choice){
+ const moves=["Rock","Paper","Scissors"];
+ const cpu=moves[Math.floor(Math.random()*3)];
+ let message="";
+
+ if(choice===cpu){
+  message="🤝 It's a Draw!";
+ }else if(
+  (choice==="Rock"&&cpu==="Scissors")||
+  (choice==="Paper"&&cpu==="Rock")||
+  (choice==="Scissors"&&cpu==="Paper")
+ ){
+  you++;
+  message="🎉 You Win!";
+ }else{
+  computer++;
+  message="💻 Computer Wins!";
+ }
+
+ document.getElementById("result").innerHTML=
+ "You chose "+choice+"<br>Computer chose "+cpu+
+ "<br><br>"+message;
+
+ document.getElementById("score").textContent=
+ "You: "+you+" | Computer: "+computer;
+}
+
+function resetGame(){
+ you=0;computer=0;
+ document.getElementById("result").textContent="Let's Play!";
+ document.getElementById("score").textContent="You: 0 | Computer: 0";
+}
+</script>
+</body>
+</html>
