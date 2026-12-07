@@ -1,0 +1,301 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090914">
+<title>Tic Tac Toe - PlayNova</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #090914;
+  color: white;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+  text-align: center;
+  padding: 20px;
+}
+
+header {
+  padding: 15px;
+}
+
+header a {
+  color: #a78bfa;
+  font-size: 26px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+h1 {
+  color: #a78bfa;
+  margin: 35px 0 12px;
+  font-size: clamp(30px, 6vw, 42px);
+}
+
+.subtitle {
+  color: #aaa;
+  margin-bottom: 30px;
+}
+
+.scores {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.score {
+  background: #19182d;
+  border: 1px solid #373050;
+  border-radius: 12px;
+  padding: 15px;
+  min-width: 90px;
+}
+
+.score strong {
+  display: block;
+  color: #a78bfa;
+  font-size: 25px;
+  margin-top: 8px;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  width: min(90vw, 360px);
+  margin: auto;
+}
+
+.cell {
+  aspect-ratio: 1;
+  border: 1px solid #55427d;
+  border-radius: 14px;
+  background: #19182d;
+  color: white;
+  font-size: clamp(45px, 12vw, 75px);
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.cell:hover {
+  background: #30234c;
+}
+
+.cell.x {
+  color: #a78bfa;
+}
+
+.cell.o {
+  color: #38bdf8;
+}
+
+.status {
+  margin: 25px;
+  color: #34d399;
+  font-size: 20px;
+  font-weight: bold;
+  min-height: 25px;
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.controls button {
+  padding: 13px 22px;
+  background: #8155dc;
+  border: none;
+  border-radius: 9px;
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.controls button:hover {
+  background: #a78bfa;
+  color: #090914;
+}
+
+.back {
+  display: block;
+  color: #aaa;
+  text-decoration: none;
+  margin-top: 30px;
+}
+
+.back:hover {
+  color: #a78bfa;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a href="index.html">✦ PlayNova</a>
+</header>
+
+<h1>⭕ Tic Tac Toe</h1>
+
+<p class="subtitle">
+  Challenge your friend and win!
+</p>
+
+<div class="scores">
+  <div class="score">
+    Player X
+    <strong id="scoreX">0</strong>
+  </div>
+
+  <div class="score">
+    Draw
+    <strong id="drawScore">0</strong>
+  </div>
+
+  <div class="score">
+    Player O
+    <strong id="scoreO">0</strong>
+  </div>
+</div>
+
+<div class="board" id="board">
+  <button class="cell"></button>
+  <button class="cell"></button>
+  <button class="cell"></button>
+  <button class="cell"></button>
+  <button class="cell"></button>
+  <button class="cell"></button>
+  <button class="cell"></button>
+  <button class="cell"></button>
+  <button class="cell"></button>
+</div>
+
+<div class="status" id="status">
+  Player X's Turn
+</div>
+
+<div class="controls">
+  <button onclick="restartGame()">
+    🔄 New Round
+  </button>
+
+  <button onclick="resetScores()">
+    Reset Scores
+  </button>
+</div>
+
+<a href="index.html" class="back">
+  ← Back to PlayNova
+</a>
+
+<script>
+const cells = document.querySelectorAll(".cell");
+const statusText = document.getElementById("status");
+
+let currentPlayer = "X";
+let gameActive = true;
+let board = ["", "", "", "", "", "", "", "", ""];
+
+let scores = {
+  X: 0,
+  O: 0,
+  draw: 0
+};
+
+const winningPatterns = [
+  [0,1,2],
+  [3,4,5],
+  [6,7,8],
+  [0,3,6],
+  [1,4,7],
+  [2,5,8],
+  [0,4,8],
+  [2,4,6]
+];
+
+cells.forEach((cell, index) => {
+  cell.addEventListener("click", () => {
+    if (!gameActive || board[index] !== "") return;
+
+    board[index] = currentPlayer;
+
+    cell.textContent = currentPlayer;
+    cell.classList.add(currentPlayer.toLowerCase());
+
+    checkWinner();
+  });
+});
+
+function checkWinner() {
+  const winningPattern = winningPatterns.find(pattern =>
+    pattern.every(index => board[index] === currentPlayer)
+  );
+
+  if (winningPattern) {
+    statusText.textContent =
+      "🏆 Player " + currentPlayer + " Wins!";
+
+    scores[currentPlayer]++;
+    updateScores();
+    gameActive = false;
+    return;
+  }
+
+  if (board.every(cell => cell !== "")) {
+    statusText.textContent = "🤝 It's a Draw!";
+
+    scores.draw++;
+    updateScores();
+    gameActive = false;
+    return;
+  }
+
+  currentPlayer = currentPlayer === "X" ? "O" : "X";
+
+  statusText.textContent =
+    "Player " + currentPlayer + "'s Turn";
+}
+
+function updateScores() {
+  document.getElementById("scoreX").textContent = scores.X;
+  document.getElementById("scoreO").textContent = scores.O;
+  document.getElementById("drawScore").textContent = scores.draw;
+}
+
+function restartGame() {
+  board = ["", "", "", "", "", "", "", "", ""];
+
+  currentPlayer = "X";
+  gameActive = true;
+
+  cells.forEach(cell => {
+    cell.textContent = "";
+    cell.className = "cell";
+  });
+
+  statusText.textContent = "Player X's Turn";
+}
+
+function resetScores() {
+  scores = { X: 0, O: 0, draw: 0 };
+  updateScores();
+  restartGame();
+}
+
+</script>
+
+</body>
+</html>
