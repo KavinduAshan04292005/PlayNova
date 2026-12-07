@@ -1,0 +1,292 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090914">
+<meta name="description" content="PlayNova - Discover and play exciting free online games.">
+<title>PlayNova - Play More. Explore More.</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #090914;
+  color: white;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 7%;
+  background: #101020;
+  border-bottom: 1px solid #27243d;
+}
+
+.logo {
+  font-size: 27px;
+  font-weight: bold;
+  color: #a78bfa;
+}
+
+nav a {
+  color: #ddd;
+  text-decoration: none;
+  margin-left: 22px;
+  font-size: 14px;
+}
+
+nav a:hover {
+  color: #a78bfa;
+}
+
+.hero {
+  text-align: center;
+  padding: 90px 20px 65px;
+  background: radial-gradient(
+    circle at top,
+    #30205a,
+    #090914 70%
+  );
+}
+
+.hero h1 {
+  font-size: clamp(38px, 7vw, 65px);
+  margin-bottom: 18px;
+}
+
+.hero h1 span {
+  color: #a78bfa;
+}
+
+.hero p {
+  color: #bbb;
+  font-size: 17px;
+  margin-bottom: 30px;
+}
+
+.search {
+  max-width: 480px;
+  margin: auto;
+}
+
+.search input {
+  width: 100%;
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid #55427d;
+  background: #171529;
+  color: white;
+  font-size: 15px;
+  outline: none;
+}
+
+.container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 45px 7%;
+}
+
+.heading {
+  font-size: 27px;
+  margin-bottom: 25px;
+}
+
+.games {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(210px, 1fr)
+  );
+  gap: 22px;
+}
+
+.game-card {
+  background: #151527;
+  border: 1px solid #292741;
+  border-radius: 15px;
+  overflow: hidden;
+  transition: 0.3s;
+}
+
+.game-card:hover {
+  transform: translateY(-6px);
+  border-color: #a78bfa;
+}
+
+.game-image {
+  height: 145px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 65px;
+  background: linear-gradient(135deg, #39205e, #18254a);
+}
+
+.game-info {
+  padding: 18px;
+}
+
+.game-info h3 {
+  margin-bottom: 8px;
+}
+
+.game-info p {
+  color: #aaa;
+  font-size: 13px;
+  margin-bottom: 15px;
+}
+
+.play-btn {
+  display: block;
+  text-align: center;
+  padding: 11px;
+  border-radius: 8px;
+  background: #8155dc;
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.play-btn:hover {
+  background: #a78bfa;
+  color: #090914;
+}
+
+footer {
+  text-align: center;
+  padding: 30px 15px;
+  background: #101020;
+  color: #999;
+  margin-top: 30px;
+}
+
+@media (max-width: 600px) {
+  header {
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  nav a {
+    margin: 0 7px;
+    font-size: 12px;
+  }
+
+  .hero {
+    padding-top: 65px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">✦ PlayNova</div>
+
+  <nav>
+    <a href="#">Home</a>
+    <a href="#games">Games</a>
+    <a href="#about">About</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Welcome to <span>PlayNova</span></h1>
+  <p>Play More. Explore More. Enjoy Free Games!</p>
+
+  <div class="search">
+    <input
+      type="search"
+      id="gameSearch"
+      placeholder="Search your favorite games..."
+      aria-label="Search games"
+    >
+  </div>
+</section>
+
+<main class="container" id="games">
+  <h2 class="heading">🔥 Featured Games</h2>
+
+  <div class="games">
+
+    <div class="game-card" data-name="memory match">
+      <div class="game-image">🧠</div>
+      <div class="game-info">
+        <h3>Memory Match</h3>
+        <p>Test your memory skills.</p>
+        <a href="#" class="play-btn">Play Now</a>
+      </div>
+    </div>
+
+    <div class="game-card" data-name="puzzle challenge">
+      <div class="game-image">🧩</div>
+      <div class="game-info">
+        <h3>Puzzle Challenge</h3>
+        <p>Challenge your brain.</p>
+        <a href="#" class="play-btn">Play Now</a>
+      </div>
+    </div>
+
+    <div class="game-card" data-name="space adventure">
+      <div class="game-image">🚀</div>
+      <div class="game-info">
+        <h3>Space Adventure</h3>
+        <p>Explore the universe.</p>
+        <a href="#" class="play-btn">Play Now</a>
+      </div>
+    </div>
+
+    <div class="game-card" data-name="speed racer">
+      <div class="game-image">🏎️</div>
+      <div class="game-info">
+        <h3>Speed Racer</h3>
+        <p>Experience racing fun.</p>
+        <a href="#" class="play-btn">Play Now</a>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<section class="container" id="about">
+  <h2 class="heading">About PlayNova</h2>
+  <p style="color:#aaa;line-height:1.8">
+    PlayNova is your destination for fun and
+    exciting online games. Discover new games
+    and enjoy entertainment across your devices.
+  </p>
+</section>
+
+<footer>
+  <p>© 2026 PlayNova. All Rights Reserved.</p>
+  <p style="margin-top:10px">
+    Play More. Explore More. ✦
+  </p>
+</footer>
+
+<script>
+const searchInput = document.getElementById("gameSearch");
+const cards = document.querySelectorAll(".game-card");
+
+searchInput.addEventListener("input", function() {
+  const query = this.value.toLowerCase();
+
+  cards.forEach(card => {
+    const name = card.dataset.name;
+    card.style.display = name.includes(query)
+      ? ""
+      : "none";
+  });
+});
+</script>
+
+</body>
+</html>
